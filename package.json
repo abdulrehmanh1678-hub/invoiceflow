@@ -1,0 +1,20 @@
+{
+  "name": "invoiceflow",
+  "version": "1.0.0",
+  "description": "Private, offline-friendly invoice generator for freelancers. Runs entirely in the browser.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage",
+    "check": "node --check js/app.js && node --check js/calc.js && node --check js/money.js && node --check js/store.js && node --check js/csv.js && node --check js/sample.js",
+    "start": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

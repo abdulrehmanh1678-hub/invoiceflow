@@ -39,7 +39,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     # Pages needs a public repository on the free plan, so the deploy only runs there.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.event.repository.private == false
     needs: test
     runs-on: ubuntu-latest
     permissions:

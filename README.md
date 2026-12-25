@@ -64,7 +64,7 @@ tests/              node:test unit tests and an end-to-end UI test (jsdom)
 
 ```bash
 npm install       # only installs jsdom, used by the UI test
-npm test          # 43 tests: money, calculations, storage, CSV and the full UI flow
+npm test          # 46 tests: money, calculations, storage, CSV, layout rules and the full UI flow
 npm run coverage  # line coverage for the logic modules is 98-100%
 ```
 

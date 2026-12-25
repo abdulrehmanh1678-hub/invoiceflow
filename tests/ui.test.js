@@ -89,7 +89,8 @@ test('user can create, save, print and manage invoices', async () => {
   const id = saved.invoices.find((i) => i.number === 'INV-0004').id;
   await go(`#/invoice/${id}`);
   btn('Mark paid').click(); await tick();
-  assert.ok($('.stamp'), 'paid stamp');
+  assert.equal($('.paper-title .stamp').textContent, 'PAID');
+  assert.match($('.paper-foot').textContent, /Paid in full$/, 'nothing is due on a paid invoice');
 
   // Clients page
   await go('#/clients');

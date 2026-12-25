@@ -426,7 +426,7 @@ function renderEditor(id, duplicateOf) {
       field('Invoice number', numberInput),
       field('Status', statusSel),
       field('Issue date', issueDate),
-      h('div', { class: 'field' }, h('label', { for: 'due' }, 'Due date'), h('div', { class: 'row gap-sm' }, Object.assign(dueDate, { id: 'due' }), termsPick)),
+      h('div', { class: 'field' }, h('label', { for: 'due' }, 'Due date'), h('div', { class: 'row gap-sm due' }, Object.assign(dueDate, { id: 'due' }), termsPick)),
       field('Currency', currency)),
     h('fieldset', {}, h('legend', {}, 'Bill to'),
       field('Saved client', clientPicker),
@@ -471,8 +471,8 @@ function renderEditor(id, duplicateOf) {
 function renderPaper(inv, business, totals) {
   const money = (m) => formatMoney(m, inv.currency);
   const status = invoiceStatus(inv, todayISO(), totals);
+  const owed = status === 'paid' ? 'Paid in full' : `${money(totals.balanceDue)} due${inv.dueDate ? ` by ${inv.dueDate}` : ''}`;
   return h('article', { class: 'paper', 'aria-label': 'Invoice preview' },
-    status === 'paid' ? h('div', { class: 'stamp' }, 'PAID') : null,
     h('header', { class: 'paper-head' },
       h('div', {},
         business.logo ? h('img', { class: 'logo', src: business.logo, alt: `${business.name || 'Business'} logo` }) : null,
@@ -483,6 +483,7 @@ function renderPaper(inv, business, totals) {
         business.taxId ? h('div', { class: 'muted small' }, `Tax ID: ${business.taxId}`) : null),
       h('div', { class: 'paper-title' },
         h('h2', {}, 'INVOICE'),
+        status === 'paid' ? h('div', { class: 'stamp' }, 'PAID') : null,
         h('dl', { class: 'meta' },
           h('dt', {}, 'Number'), h('dd', {}, inv.number || '—'),
           h('dt', {}, 'Issued'), h('dd', {}, inv.issueDate || '—'),
@@ -515,7 +516,7 @@ function renderPaper(inv, business, totals) {
     inv.notes ? h('section', { class: 'paper-notes' }, h('div', { class: 'label' }, 'Notes'), h('p', {}, multiline(inv.notes))) : null,
     business.paymentDetails ? h('section', { class: 'paper-notes' }, h('div', { class: 'label' }, 'Payment details'), h('p', {}, multiline(business.paymentDetails))) : null,
     inv.terms ? h('section', { class: 'paper-notes' }, h('div', { class: 'label' }, 'Terms'), h('p', {}, multiline(inv.terms))) : null,
-    h('footer', { class: 'paper-foot muted small' }, `${inv.number || ''} · ${money(totals.balanceDue)} due${inv.dueDate ? ` by ${inv.dueDate}` : ''}`));
+    h('footer', { class: 'paper-foot muted small' }, `${inv.number || ''} · ${owed}`));
 }
 
 function priceMinor(item, currency) {

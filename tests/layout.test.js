@@ -26,3 +26,11 @@ test('the message at the bottom is hidden until there is one', () => {
 test('the paid stamp takes its own place instead of lying over the title', () => {
   assert.equal(style('<div class="stamp">PAID</div>', '.stamp').position, 'static');
 });
+
+test('a column of amounts has its heading on the same side', () => {
+  for (const name of ['table', 'items', 'paper-items']) {
+    const table = `<table class="${name}"><tr><th class="num">Total</th></tr><tr><td class="num">$1.00</td></tr></table>`;
+    assert.equal(style(table, 'th').textAlign, 'right', name);
+    assert.equal(style(table, 'td').textAlign, 'right', name);
+  }
+});
